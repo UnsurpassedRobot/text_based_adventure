@@ -29,6 +29,20 @@ def get_input(player, room, map):
     return valid
   elif command == "inventory" or command == "Inventory" or command == "i" or command == "I":
     valid = True
+    print("inventory:")
     for i in range(len(player.inventory)):
       print(player.inventory[i].name)
     return valid
+
+def look(room):
+  if room.darkness == True:
+    print("It is too dark to see")
+  else:
+    print(room.look)
+    print("items present:")
+    visible_items = []
+    for i in range(len(room.items)):
+      if room.items[i].hidden == False:
+        visible_items.append(room.items[i])
+    print(visible_items)
+
