@@ -29,5 +29,7 @@ def get_input(player):
     return valid
   elif command == "inventory" or command == "Inventory" or command == "i" or command == "I":
     valid = True
-    print(player.inventory)
+    for i in range(len(player.inventory)):
+      print(player.inventory[i].name)
     return valid
+  
